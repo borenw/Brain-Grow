@@ -1,0 +1,350 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Brain Growth Factors — Triggers &amp; BDNF Kinetics</title>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.min.js"></script>
+<style>
+  :root{
+    --blue:#0052CC; --blue-dark:#172B4D; --blue-soft:#DEEBFF; --blue-line:#B3D4FF;
+    --ink:#172B4D; --sub:#5E6C84; --line:#DFE1E6; --bg:#FFFFFF; --panel:#F4F5F7;
+    --green:#00875A; --hit:#0052CC; --con:#36B37E;
+    --rest:#F4F5F7; --ex:#DEEBFF; --rec:#EAE6FF;
+  }
+  *{box-sizing:border-box;}
+  body{margin:0;background:var(--bg);color:var(--ink);
+    font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+    line-height:1.55;font-size:15px;}
+  .wrap{max-width:960px;margin:0 auto;padding:0 24px 64px;}
+
+  .banner{background:var(--blue);color:#fff;padding:28px 32px;border-radius:0 0 6px 6px;margin-bottom:26px;}
+  .banner h1{margin:0;font-size:26px;font-weight:600;letter-spacing:-.01em;}
+  .banner p{margin:6px 0 0;opacity:.92;font-size:14px;}
+
+  .chapbar{background:var(--blue-dark);color:#fff;padding:12px 20px;border-radius:5px;margin:40px 0 14px;
+    font-size:16px;font-weight:600;display:flex;align-items:center;gap:8px;}
+  .chapbar .ic{font-size:2em;line-height:1;}
+
+  h2{font-size:17px;color:var(--blue-dark);border-bottom:2px solid var(--blue-line);padding-bottom:6px;margin:32px 0 14px;}
+  h2 .ic{font-size:2em;vertical-align:-4px;margin-right:6px;}
+
+  .index{background:var(--panel);border:1px solid var(--line);border-left:4px solid var(--blue);border-radius:4px;padding:18px 22px;}
+  .index .t{font-weight:600;color:var(--blue-dark);margin-bottom:8px;font-size:13px;text-transform:uppercase;letter-spacing:.04em;}
+  .index ul{margin:0;padding-left:20px;} .index li{margin:4px 0;}
+  .index a{color:var(--blue);text-decoration:none;} .index a:hover{text-decoration:underline;}
+  .index ul ul{padding-left:18px;margin:2px 0;} .index ul ul a{color:var(--sub);}
+  .index .lead{font-weight:600;color:var(--blue-dark);}
+
+  .chartcard{border:1px solid var(--line);border-radius:6px;padding:20px;display:flex;gap:24px;align-items:center;flex-wrap:wrap;}
+  .chartcard .cwrap{width:270px;height:270px;flex:0 0 auto;}
+  .chartcard .note{flex:1;min-width:220px;color:var(--sub);font-size:14px;}
+  .chartcard .note b{color:var(--ink);}
+
+  table{border-collapse:collapse;width:100%;font-size:14px;margin-top:6px;}
+  thead th{background:var(--blue);color:#fff;text-align:left;padding:11px 12px;font-weight:600;border:1px solid var(--blue);}
+  thead th .ic{font-size:2em;vertical-align:-5px;margin-right:4px;}
+  tbody td{border:1px solid var(--line);padding:10px 12px;vertical-align:middle;}
+  tbody tr:nth-child(even){background:#FAFBFC;}
+  .rowic{font-size:2em;line-height:1;}
+  .rank{font-weight:700;color:var(--blue-dark);text-align:center;font-size:15px;}
+  .trig b{color:var(--blue-dark);} .trig small{color:var(--sub);}
+  .barcell{min-width:150px;}
+  .bar{height:16px;border-radius:3px;display:inline-block;vertical-align:middle;}
+  .barnum{font-variant-numeric:tabular-nums;color:var(--sub);margin-left:8px;font-size:13px;vertical-align:middle;}
+  .tier{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:6px;vertical-align:middle;}
+  .factor{font-size:13px;} .cite{font-size:13.5px;} .cite a{color:var(--blue);word-break:break-word;}
+
+  .figcard{border:1px solid var(--line);border-radius:6px;padding:14px;background:#fff;}
+  svg{width:100%;height:auto;display:block;}
+  .legend{display:flex;gap:22px;flex-wrap:wrap;margin:10px 4px 0;font-size:13px;color:var(--sub);}
+  .legend span{display:inline-flex;align-items:center;gap:7px;}
+  .sw{width:22px;height:3px;border-radius:2px;display:inline-block;}
+
+  .callout{background:var(--blue-soft);border:1px solid var(--blue-line);border-radius:4px;padding:13px 18px;margin:14px 0;font-size:14px;}
+  .callout.warn{background:#FFFAE6;border-color:#FFE380;}
+  .callout .ic{font-size:2em;vertical-align:-5px;margin-right:6px;}
+  .callout b{color:var(--blue-dark);}
+  code{background:var(--panel);padding:1px 5px;border-radius:3px;font-size:13px;}
+  footer{margin-top:40px;padding-top:16px;border-top:1px solid var(--line);color:var(--sub);font-size:12px;}
+  .backtop{color:var(--blue);text-decoration:none;font-size:12px;}
+</style>
+</head>
+<body>
+
+<div class="banner">
+  <h1>🧠 Brain Growth Factors — Triggers &amp; BDNF Kinetics</h1>
+  <p>A combined reference: what raises brain growth factors, and how BDNF behaves over time</p>
+</div>
+
+<div class="wrap">
+
+  <!-- UNIFIED INDEX -->
+  <nav class="index" id="top">
+    <div class="t">Contents</div>
+    <ul>
+      <li><span class="lead">Chapter 1 — Growth-Factor Triggers</span>
+        <ul>
+          <li><a href="#c1-overview">1.1 Overview — the factors</a></li>
+          <li><a href="#c1-pie">1.2 Strength distribution (pie)</a></li>
+          <li><a href="#c1-table">1.3 Ranked trigger table</a></li>
+          <li><a href="#c1-take">1.4 Practical takeaways</a></li>
+          <li><a href="#c1-cav">1.5 Caveats</a></li>
+        </ul>
+      </li>
+      <li><span class="lead">Chapter 2 — BDNF Time-Domain Waveform</span>
+        <ul>
+          <li><a href="#c2-shape">2.1 The waveform</a></li>
+          <li><a href="#c2-read">2.2 How to read it (phase-by-phase)</a></li>
+          <li><a href="#c2-cite">2.3 Cited figure &amp; corroborating papers</a></li>
+          <li><a href="#c2-cav">2.4 Caveats</a></li>
+        </ul>
+      </li>
+    </ul>
+  </nav>
+
+  <!-- =================== CHAPTER 1 =================== -->
+  <div class="chapbar"><span class="ic">💪</span>Chapter 1 — Growth-Factor Triggers</div>
+
+  <h2 id="c1-overview"><span class="ic">🔬</span>1.1 Overview — the factors</h2>
+  <p>
+    "Growth factors" in the brain mostly means the <b>neurotrophins</b>: chiefly <b>BDNF</b>
+    (brain-derived neurotrophic factor), plus <b>IGF-1</b>, <b>VEGF</b> (grows new brain
+    capillaries), and <b>NGF/GDNF</b>. BDNF is the headline actor — it drives synapse
+    formation, neuron survival, learning, memory, and mood. The most reliable single lever
+    to raise it is <b>aerobic exercise</b>; the triggers below stack on top of that base.
+  </p>
+
+  <h2 id="c1-pie"><span class="ic">🥧</span>1.2 Strength distribution</h2>
+  <div class="chartcard">
+    <div class="cwrap"><canvas id="pie"></canvas></div>
+    <div class="note">
+      Each slice is a trigger's share of the total <b>relative-strength</b> score
+      (sum = 57 points). The top two aerobic-type triggers alone account for roughly
+      a third of the whole pie — a quick visual argument for where to spend effort first.
+    </div>
+  </div>
+
+  <h2 id="c1-table"><span class="ic">📋</span>1.3 Ranked trigger table</h2>
+  <table>
+    <thead>
+      <tr>
+        <th><span class="ic">🏆</span>Rank</th>
+        <th><span class="ic">⚡</span>Trigger</th>
+        <th><span class="ic">🧬</span>Main factor(s)</th>
+        <th><span class="ic">📊</span>Relative strength</th>
+        <th><span class="ic">💡</span>How / why it works</th>
+      </tr>
+    </thead>
+    <tbody id="tbody"></tbody>
+  </table>
+
+  <h2 id="c1-take"><span class="ic">✅</span>1.4 Practical takeaways</h2>
+  <div class="callout">
+    <span class="ic">🏃</span><b>Move + sleep carry the most weight.</b> Regular aerobic work
+    builds the sustained BDNF/VEGF base; a couple of hard interval sessions add the acute
+    spikes. Protecting deep sleep is what lets any of it stick.
+  </div>
+  <div class="callout">
+    <span class="ic">🧠</span><b>Aim the plasticity.</b> The BDNF bump after a workout is
+    transient, so learn or practice something new shortly after training — while BDNF is
+    still elevated — to route the benefit into the circuits you care about.
+    <i>(See Chapter 2 for exactly how transient.)</i>
+  </div>
+
+  <h2 id="c1-cav"><span class="ic">⚠️</span>1.5 Caveats</h2>
+  <div class="callout warn">
+    <span class="ic">🩸</span><b>Blood ≠ brain.</b> Most human BDNF data comes from serum,
+    which only imperfectly reflects brain levels.
+  </div>
+  <div class="callout warn">
+    <span class="ic">📐</span><b>Scores are a synthesis, not measured ratios.</b> The
+    strength numbers rank the general literature qualitatively. Aerobic exercise and sleep
+    at the top are well-supported; lower rows are more suggestive than proven.
+  </div>
+  <p><a class="backtop" href="#top">↑ Back to contents</a></p>
+
+  <!-- =================== CHAPTER 2 =================== -->
+  <div class="chapbar"><span class="ic">📈</span>Chapter 2 — BDNF Time-Domain Waveform</div>
+
+  <h2 id="c2-shape"><span class="ic">📉</span>2.1 The waveform</h2>
+  <div class="figcard">
+    <svg viewBox="0 0 820 430" xmlns="http://www.w3.org/2000/svg" role="img"
+         aria-label="Serum BDNF concentration over time across rest, exercise and recovery phases">
+      <rect x="70"  y="30" width="120" height="330" fill="var(--rest)"/>
+      <rect x="190" y="30" width="230" height="330" fill="var(--ex)"/>
+      <rect x="420" y="30" width="330" height="330" fill="var(--rec)"/>
+      <text x="130" y="50" text-anchor="middle" font-size="13" fill="#5E6C84" font-weight="600">REST</text>
+      <text x="305" y="50" text-anchor="middle" font-size="13" fill="#0052CC" font-weight="600">EXERCISE (~20 min)</text>
+      <text x="585" y="50" text-anchor="middle" font-size="13" fill="#5243AA" font-weight="600">RECOVERY</text>
+      <line x1="70" y1="360" x2="750" y2="360" stroke="#172B4D" stroke-width="1.5"/>
+      <line x1="70" y1="30"  x2="70"  y2="360" stroke="#172B4D" stroke-width="1.5"/>
+      <line x1="70" y1="320" x2="750" y2="320" stroke="#97A0AF" stroke-width="1" stroke-dasharray="5 4"/>
+      <text x="745" y="315" text-anchor="end" font-size="11" fill="#97A0AF">baseline</text>
+      <text x="22" y="200" font-size="13" fill="#172B4D" font-weight="600" transform="rotate(-90 22 200)" text-anchor="middle">Serum BDNF (relative)</text>
+      <text x="410" y="405" font-size="13" fill="#172B4D" font-weight="600" text-anchor="middle">Time →</text>
+      <line x1="190" y1="60" x2="190" y2="360" stroke="#B3BAC5" stroke-width="1" stroke-dasharray="3 3"/>
+      <line x1="420" y1="60" x2="420" y2="360" stroke="#B3BAC5" stroke-width="1" stroke-dasharray="3 3"/>
+      <text x="190" y="376" text-anchor="middle" font-size="11" fill="#5E6C84">start</text>
+      <text x="420" y="376" text-anchor="middle" font-size="11" fill="#5E6C84">stop</text>
+      <path id="con" fill="none" stroke="var(--con)" stroke-width="3"/>
+      <path id="hit" fill="none" stroke="var(--hit)" stroke-width="3"/>
+      <g id="peakmark"></g>
+    </svg>
+    <div class="legend">
+      <span><span class="sw" style="background:var(--hit)"></span>High-intensity / HIIT (~90%) — steeper ramp, taller peak</span>
+      <span><span class="sw" style="background:var(--con)"></span>Continuous moderate (~70%) — lower peak</span>
+    </div>
+  </div>
+  <p class="cite" style="margin-top:10px;color:var(--sub)">
+    Shape reconstructed to match the kinetics reported in <b>Fig. 2</b> of Saucedo Marquez et&nbsp;al. (2015);
+    a schematic redraw, not a copy of the original data points.
+  </p>
+  <div class="callout">
+    <span class="ic">🧭</span><b>One-line description:</b> an asymmetric pulse — slow ramp during exercise,
+    peak at the finish, slower exponential decay in recovery. Not an instantaneous spike.
+  </div>
+
+  <h2 id="c2-read"><span class="ic">🔍</span>2.2 How to read it</h2>
+  <table>
+    <thead>
+      <tr>
+        <th><span class="ic">⏱️</span>Phase</th>
+        <th><span class="ic">〰️</span>Waveform behavior</th>
+        <th><span class="ic">💡</span>Why</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr><td><b>Rest</b></td><td>Flat, at baseline</td><td>No stimulus; resting serum BDNF is stable</td></tr>
+      <tr><td><b>Exercise</b></td><td>Roughly monotonic <b>ramp up</b>; slope scales with intensity</td><td>Contracting muscle + rising lactate drive BDNF release; peak builds toward the end of the bout</td></tr>
+      <tr><td><b>Peak</b></td><td>At / just after exercise cessation</td><td>Max concentration near end of effort — studies place it ~end-of-exercise to ~15&nbsp;min post</td></tr>
+      <tr><td><b>Recovery</b></td><td><b>Decay</b> back toward baseline (exponential-like)</td><td>Clearance/reuptake; return to baseline reported anywhere from ~10 to ~60&nbsp;min</td></tr>
+    </tbody>
+  </table>
+
+  <h2 id="c2-cite"><span class="ic">📚</span>2.3 Cited figure &amp; corroborating papers</h2>
+  <div class="callout">
+    <span class="ic">⭐</span>
+    <b>Primary figure — the drawn shape:</b><br>
+    Saucedo Marquez CM, Vanaudenaerde B, Troosters T, Wenderoth N.
+    <i>High-intensity interval training evokes larger serum BDNF levels compared with intense continuous exercise.</i>
+    J Appl Physiol. 2015;119(12):1363–1373. — <b>Fig. 2</b> (BDNF kinetics during rest, exercise, and recovery).<br>
+    <span class="cite">🔗 <a href="https://journals.physiology.org/doi/full/10.1152/japplphysiol.00126.2015">journals.physiology.org/doi/full/10.1152/japplphysiol.00126.2015</a> &nbsp;·&nbsp; doi: <code>10.1152/japplphysiol.00126.2015</code></span>
+  </div>
+  <table>
+    <thead>
+      <tr>
+        <th><span class="ic">📄</span>Paper</th>
+        <th><span class="ic">⏱️</span>Reported timing</th>
+        <th><span class="ic">🔗</span>Link</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td>Schmidt-Kassow et&nbsp;al. (2012), <i>Kinetics of serum BDNF, low- vs high-intensity</i></td>
+        <td>Peak at <b>~20 min</b> of exercise (high-intensity only); baseline <b>~10 min</b> into recovery</td>
+        <td class="cite"><a href="https://pubmed.ncbi.nlm.nih.gov/22964969/">pubmed 22964969</a></td>
+      </tr>
+      <tr>
+        <td>Time-dependent comparison (HIIE vs MICE/LICE), <i>Sci Reports</i> (2026)</td>
+        <td>HIIE peak <b>15 min post-exercise</b>, transient, baseline by <b>60 min</b></td>
+        <td class="cite"><a href="https://www.nature.com/articles/s41598-026-37728-z">nature.com/…37728-z</a></td>
+      </tr>
+      <tr>
+        <td>Gold et&nbsp;al. / ramp-to-exhaustion (2006)</td>
+        <td>BDNF rises to <b>point of exhaustion</b>; no elevation during light warm-up</td>
+        <td class="cite"><a href="https://pubmed.ncbi.nlm.nih.gov/17010953/">pubmed 17010953</a></td>
+      </tr>
+    </tbody>
+  </table>
+
+  <h2 id="c2-cav"><span class="ic">⚠️</span>2.4 Caveats</h2>
+  <div class="callout warn">
+    <span class="ic">📐</span><b>Peak timing varies by study.</b> Sampling schedule, intensity metric, and
+    modality shift where the peak lands (end-of-exercise vs ~15&nbsp;min post) and how fast it decays
+    (~10 vs ~60&nbsp;min). The <i>shape</i> is consistent; the exact numbers are not.
+  </div>
+  <div class="callout warn">
+    <span class="ic">🩸</span><b>This is serum (peripheral) BDNF</b>, which only imperfectly tracks brain BDNF.
+    A separate, slower response also exists: some work reports elevated BDNF <b>~24 h post-exercise</b>,
+    a different, longer-timescale phenomenon than this acute pulse.
+  </div>
+
+  <footer>
+    Reference summary of general neuroscience literature — not medical advice.
+    Schematic redraws for illustration; consult cited figures for original data.
+    <a class="backtop" href="#top">↑ Back to top</a>
+  </footer>
+</div>
+
+<script>
+  /* ---------- Chapter 1: pie + ranked table ---------- */
+  const rows = [
+    {r:"#1", tier:"g", ic:"🏃", name:"Sustained aerobic exercise", sub:"run / cycle / swim, 30–60 min moderate–vigorous", fac:"BDNF, VEGF, IGF-1", s:10, why:"Muscle releases irisin + lactate crosses into the brain and drives BDNF in the hippocampus"},
+    {r:"#2", tier:"g", ic:"💨", name:"HIIT / high-intensity intervals", sub:"short, hard bursts", fac:"BDNF (acute), lactate", s:9, why:"Biggest acute BDNF spikes — intensity beats duration for the peak"},
+    {r:"#3", tier:"a", ic:"🏋️", name:"Resistance / strength training", sub:"", fac:"IGF-1 (strong), BDNF (moderate)", s:7, why:"Best driver of IGF-1; BDNF effect real but smaller than aerobic"},
+    {r:"#4", tier:"a", ic:"🍽️", name:"Intermittent fasting", sub:"caloric restriction", fac:"BDNF, ketones", s:6, why:"Mild metabolic stress + ketone (BHB) signaling upregulates BDNF"},
+    {r:"#5", tier:"a", ic:"😴", name:"Deep (slow-wave) sleep", sub:"", fac:"BDNF, consolidation", s:6, why:"Foundational — poor sleep blunts everything else; drives overnight memory consolidation"},
+    {r:"#6", tier:"a", ic:"🔥", name:"Sauna / heat exposure", sub:"repeated sessions", fac:"BDNF, heat-shock proteins", s:5, why:"Raises BDNF; linked to lower dementia risk in cohort studies"},
+    {r:"#7", tier:"o", ic:"🧠", name:"Learning / novelty", sub:"enriched environment", fac:"BDNF (region-specific)", s:5, why:"New skills locally boost BDNF in the circuits being used"},
+    {r:"#8", tier:"o", ic:"❄️", name:"Cold exposure", sub:"", fac:"Norepinephrine, some BDNF", s:4, why:"Strong on norepinephrine/dopamine; BDNF effect more modest than hyped"},
+    {r:"#9", tier:"o", ic:"🐟", name:"Diet compounds", sub:"omega-3 (DHA), flavonoids, curcumin", fac:"BDNF (supportive)", s:3, why:"Chronic support — raises baseline rather than spiking it"},
+    {r:"#10", tier:"o", ic:"🎵", name:"Social, music, sunlight", sub:"vitamin D", fac:"BDNF (modest)", s:2, why:"Real but small; matter as part of overall lifestyle"},
+  ];
+  const tierColor = {g:"#00875A", a:"#FFAB00", o:"#FF7452"};
+  const maxS = 10;
+  const tb = document.getElementById("tbody");
+  rows.forEach(d=>{
+    const pct = Math.round((d.s/maxS)*100);
+    const tr = document.createElement("tr");
+    tr.innerHTML = `
+      <td class="rank">${d.r}</td>
+      <td class="trig"><span class="tier" style="background:${tierColor[d.tier]}"></span><span class="rowic">${d.ic}</span>
+          <b>${d.name}</b>${d.sub?`<br><small>${d.sub}</small>`:""}</td>
+      <td class="factor">${d.fac}</td>
+      <td class="barcell"><span class="bar" style="width:${pct}%;background:${tierColor[d.tier]}"></span><span class="barnum">${d.s}/10</span></td>
+      <td>${d.why}</td>`;
+    tb.appendChild(tr);
+  });
+  new Chart(document.getElementById("pie"), {
+    type:"doughnut",
+    data:{
+      labels: rows.map(d=>d.ic+" "+d.name),
+      datasets:[{
+        data: rows.map(d=>d.s),
+        backgroundColor:["#0052CC","#0065FF","#2684FF","#4C9AFF","#00875A","#36B37E","#FFAB00","#FF991F","#FF7452","#DE350B"],
+        borderColor:"#fff", borderWidth:2
+      }]
+    },
+    options:{plugins:{legend:{display:false},tooltip:{callbacks:{label:c=>` ${c.label}: ${c.parsed} pts`}}},cutout:"52%"}
+  });
+
+  /* ---------- Chapter 2: BDNF waveform ---------- */
+  const X0=70, X1=750, YB=320, YTOP=70;
+  const exStart=0.176, exEnd=0.515;
+  const px=t=>X0 + t*(X1-X0);
+  function curve(peakAmp){
+    const pts=[];
+    for(let i=0;i<=100;i++){
+      const t=i/100; let v;
+      if(t<exStart){ v=0.04; }
+      else if(t<=exEnd){ const p=(t-exStart)/(exEnd-exStart); v=0.04 + peakAmp*Math.pow(p,1.35); }
+      else { const p=(t-exEnd)/(1-exEnd); const peakShift=0.06;
+             v=0.04 + peakAmp*Math.exp(-Math.max(0,p-peakShift)*4.2) + (p<peakShift?peakAmp*0.05:0); }
+      pts.push([t,v]);
+    }
+    return pts;
+  }
+  const toPath=pts=>pts.map((p,i)=>{
+    const x=px(p[0]).toFixed(1), y=(YB - p[1]*(YB-YTOP)).toFixed(1);
+    return (i?'L':'M')+x+' '+y;
+  }).join(' ');
+  document.getElementById('hit').setAttribute('d', toPath(curve(0.92)));
+  document.getElementById('con').setAttribute('d', toPath(curve(0.55)));
+  const pkX=px(exEnd+0.02), pkY=YB-0.92*(YB-YTOP);
+  document.getElementById('peakmark').innerHTML =
+    `<circle cx="${pkX.toFixed(1)}" cy="${pkY.toFixed(1)}" r="5" fill="#0052CC"/>
+     <text x="${(pkX+10).toFixed(1)}" y="${(pkY-6).toFixed(1)}" font-size="12" fill="#0052CC" font-weight="600">peak</text>`;
+</script>
+</body>
+</html>
